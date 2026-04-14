@@ -89,6 +89,9 @@ LABEL description="Sub2API - AI API Gateway Platform"
 LABEL org.opencontainers.image.source="https://github.com/Wei-Shaw/sub2api"
 
 # Install runtime dependencies
+# Note: curl is required because docker-compose.local.yml's sub2api healthcheck
+# uses `curl -f http://localhost:8080/health`. Without curl the container is
+# flagged unhealthy even when the server is serving traffic fine.
 RUN apk add --no-cache \
     ca-certificates \
     tzdata \
@@ -99,6 +102,7 @@ RUN apk add --no-cache \
     krb5-libs \
     libldap \
     libedit \
+    curl \
     && rm -rf /var/cache/apk/*
 
 # Copy pg_dump and psql from the same postgres image used in docker-compose
